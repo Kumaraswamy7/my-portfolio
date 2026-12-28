@@ -7,9 +7,8 @@ type UseAuthOptions = {
 };
 
 /**
- * Owner session via Better Auth (email/password). Independent of any Manus
- * account: the owner signs in with the email and password they created at
- * /owner-access, from any browser.
+ * Owner session via Better Auth (email/password). The owner signs in with
+ * the account created at /owner-access, from any browser.
  */
 export function useAuth(_options?: UseAuthOptions) {
   const { data, isPending, refetch } = useSession();

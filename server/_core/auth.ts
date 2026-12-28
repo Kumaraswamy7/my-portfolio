@@ -63,9 +63,8 @@ function requireAuthSecret(): string {
   return secret;
 }
 
-// Owner-only email/password auth (Better Auth). Replaces the Manus OAuth
-// login for /owner-access: the site owner creates one account with their own email
-// and password and can sign in from any browser, with no Manus account.
+// Owner-only email/password auth (Better Auth) for /owner-access. The site
+// owner creates one account with their own email and password.
 //
 // Only the FIRST account may ever be created, and it automatically becomes
 // the site admin (role "admin"):

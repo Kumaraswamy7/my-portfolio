@@ -1,21 +1,11 @@
 import "dotenv/config";
-import express from "express";
 import { createServer } from "http";
-import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { toNodeHandler } from "better-auth/node";
-import { auth } from "./auth";
-import { appRouter } from "../routers";
-import { createContext } from "./context";
+import { createApiApp } from "../app";
 import { serveStatic, setupVite } from "./vite";
 
 async function startServer() {
-  const app = express();
+  const app = createApiApp();
   const server = createServer(app);
-
-  app.all("/api/auth/*", toNodeHandler(auth));
-  app.use(express.json({ limit: "1mb" }));
-  app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
-  app.use("/api/trpc", createExpressMiddleware({ router: appRouter, createContext }));
 
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);

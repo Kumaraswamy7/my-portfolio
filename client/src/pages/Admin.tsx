@@ -1,5 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { ArrowUpRight, Check, ImagePlus, Loader2, Lock, LogIn, LogOut, Plus, Save, Trash2, Undo2 } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, Loader2, Lock, LogIn, LogOut, Plus, Save, Trash2, Undo2 } from "lucide-react";
 import { Link } from "wouter";
 import { toast } from "sonner";
 import { useAuth } from "../_core/hooks/useAuth";
@@ -321,12 +321,7 @@ export default function Admin() {
   const [section, setSection] = useState<Section>("profile");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const [uploadingSlug, setUploadingSlug] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement | null>(null);
-  const uploadTargetRef = useRef<string | null>(null);
-
   const saveMutation = trpc.portfolio.save.useMutation();
-  const uploadMutation = trpc.portfolio.uploadImage.useMutation();
 
   useEffect(() => {
     if (contentQuery.data && !draft) {
@@ -520,46 +515,6 @@ export default function Admin() {
     }
   };
 
-  const onPickImage = (slug: string) => {
-    uploadTargetRef.current = slug;
-    fileRef.current?.click();
-  };
-
-  const onImageChosen = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    const slug = uploadTargetRef.current;
-    event.target.value = "";
-    if (!file || !slug) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please choose an image file (PNG, JPG, WebP, or similar).");
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      toast.error("That image is larger than 8 MB. Please choose a smaller image.");
-      return;
-    }
-    setUploadingSlug(slug);
-    try {
-      const dataBase64 = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
-        reader.onerror = () => reject(new Error("Could not read the image file."));
-        reader.readAsDataURL(file);
-      });
-      const result = await uploadMutation.mutateAsync({
-        fileName: file.name,
-        contentType: file.type,
-        dataBase64,
-      });
-      updateProject(slug, { imageUrl: result.url });
-      toast.success("Image uploaded — remember to Save changes.");
-    } catch (error) {
-      toast.error(`Upload failed: ${(error as Error).message}`);
-    } finally {
-      setUploadingSlug(null);
-    }
-  };
-
   const p = draft.profile;
 
   return (
@@ -705,26 +660,19 @@ export default function Admin() {
                   <label className="admin-field admin-field--full"><span>Next direction note</span><textarea rows={3} value={selectedProject.furtherDirection} onChange={(e) => updateProject(selectedProject.slug, { furtherDirection: e.target.value })} /></label>
                 </div>
 
-                <div className="admin-image-box">
+                                <div className="admin-image-box">
                   <div>
                     <b>Project image</b>
-                    <p>Upload a screenshot or banner. When set, it replaces the built-in artwork on cards and the project page.</p>
-                    {selectedProject.imageUrl ? (
-                      <p className="admin-image-box__current"><Check size={14} /> Custom image set</p>
-                    ) : (
-                      <p className="admin-image-box__current">Using built-in artwork: {selectedProject.artwork}</p>
-                    )}
+                    <p>Put an optimized image in client/public/images/projects, then enter its public path. Leave this empty to use the built-in artwork.</p>
                   </div>
+                  <label className="admin-field admin-field--full">
+                    <span>Image path or HTTPS image URL</span>
+                    <input value={selectedProject.imageUrl ?? ""} onChange={(event) => updateProject(selectedProject.slug, { imageUrl: event.target.value.trim() })} placeholder="/images/projects/project-name.webp" />
+                  </label>
                   <div className="admin-image-box__actions">
-                    <button type="button" className="button button--quiet" onClick={() => onPickImage(selectedProject.slug)} disabled={uploadingSlug === selectedProject.slug}>
-                      {uploadingSlug === selectedProject.slug ? <Loader2 className="spin" size={15} /> : <ImagePlus size={15} />}
-                      {uploadingSlug === selectedProject.slug ? "Uploading…" : "Upload image"}
-                    </button>
-                    {selectedProject.imageUrl && (
-                      <button type="button" className="button button--quiet" onClick={() => updateProject(selectedProject.slug, { imageUrl: "" })}>Use built-in artwork</button>
-                    )}
+                    {selectedProject.imageUrl && <a className="button button--quiet" href={selectedProject.imageUrl} target="_blank" rel="noreferrer">Preview image <ArrowUpRight size={14} /></a>}
+                    {selectedProject.imageUrl && <button type="button" className="button button--quiet" onClick={() => updateProject(selectedProject.slug, { imageUrl: "" })}>Use built-in artwork</button>}
                   </div>
-                  <input ref={fileRef} type="file" accept="image/*" hidden onChange={onImageChosen} aria-label="Upload project image" />
                 </div>
 
                 <div className="admin-danger">
