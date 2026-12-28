@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/works", "title": "Works" },
+    { "path": "/works/:slug", "title": "Project case study" },
+    { "path": "/skills", "title": "Skills" },
+    { "path": "/about", "title": "About" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/admin", "title": "Admin" },
+    { "path": "/admin/reset-password", "title": "Reset password" }
+  ]
+}
