@@ -1,4 +1,4 @@
-import express, { type Request, type Response } from "express";
+import express, { type Request } from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./_core/auth";
@@ -12,7 +12,7 @@ export function createApiApp() {
   // Better Auth must receive the raw request body before express.json().
   app.all("/api/auth/*", toNodeHandler(auth));
   app.use(express.json({ limit: "1mb" }));
-  app.get("/api/health", (_req: Request, res: Response) => {
+  app.get("/api/health", (_req: Request, res: any) => {
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify({ status: "ok" }));
   });
