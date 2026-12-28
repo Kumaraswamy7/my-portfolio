@@ -1,4 +1,4 @@
-import { APIError, betterAuth } from "better-auth";
+import { APIError, betterAuth, type User } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
@@ -116,7 +116,7 @@ export const auth = betterAuth({
     minPasswordLength: 10,
     maxPasswordLength: 128,
     disableSignUp: false,
-    sendResetPassword: async (data) => {
+    sendResetPassword: async (data: { user: User; url: string; token: string }) => {
       await sendPasswordResetEmail(data);
     },
     resetPasswordTokenExpiresIn: 60 * 60,
@@ -139,7 +139,7 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (newUser) => {
+        before: async (newUser: User & Record<string, unknown>) => {
           const total = await countAuthUsers();
           if (total > 0) {
             throw new APIError("FORBIDDEN", {
@@ -156,7 +156,7 @@ export const auth = betterAuth({
     },
   },
   onAPIError: {
-    onError: (error) => {
+    onError: (error: unknown) => {
       // Observability only: a simultaneous first sign-up loses the
       // primary-key claim with ER_DUP_ENTRY. Throwing here cannot change
       // the response (Better Auth logs hook errors), so just record it.

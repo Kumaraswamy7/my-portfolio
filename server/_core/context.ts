@@ -1,5 +1,6 @@
 import type { CreateExpressContextOptions } from "@trpc/server/adapters/express";
 import { fromNodeHeaders } from "better-auth/node";
+import type { IncomingMessage } from "node:http";
 import { auth } from "./auth";
 
 export type AuthenticatedUser = {
@@ -10,7 +11,7 @@ export type AuthenticatedUser = {
 };
 
 export type TrpcContext = {
-  req: CreateExpressContextOptions["req"];
+  req: Pick<IncomingMessage, "headers">;
   res: CreateExpressContextOptions["res"];
   user: AuthenticatedUser | null;
 };
@@ -19,10 +20,13 @@ export async function createContext(
   opts: CreateExpressContextOptions
 ): Promise<TrpcContext> {
   let user: AuthenticatedUser | null = null;
+  // Express requests are Node IncomingMessages at runtime. Keep this narrow
+  // cast here so differing Express ambient types cannot erase Node headers.
+  const request = opts.req as unknown as IncomingMessage;
 
   try {
     const session = await auth.api.getSession({
-      headers: fromNodeHeaders(opts.req.headers),
+      headers: fromNodeHeaders(request.headers),
     });
     if (session?.user) {
       user = {
@@ -38,7 +42,7 @@ export async function createContext(
   }
 
   return {
-    req: opts.req,
+    req: request,
     res: opts.res,
     user,
   };
