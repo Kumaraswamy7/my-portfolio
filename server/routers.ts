@@ -1,10 +1,10 @@
 import { fromNodeHeaders } from "better-auth/node";
 import { count } from "drizzle-orm";
-import { auth } from "./_core/auth";
-import { publicProcedure, router } from "./_core/trpc";
-import { portfolioRouter } from "./portfolioRouter";
-import { getDb } from "./db";
-import { user as authUsers } from "../drizzle/schema";
+import { auth } from "./_core/auth.js";
+import { publicProcedure, router } from "./_core/trpc.js";
+import { portfolioRouter } from "./portfolioRouter.js";
+import { getDb } from "./db.js";
+import { user as authUsers } from "../drizzle/schema.js";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly

@@ -1,5 +1,5 @@
-import type { PortfolioContent } from "../shared/portfolio";
-import { defaultPages } from "../shared/defaultPages";
+import type { PortfolioContent } from "../shared/portfolio.js";
+import { defaultPages } from "../shared/defaultPages.js";
 
 /**
  * Built-in defaults for the portfolio content document.

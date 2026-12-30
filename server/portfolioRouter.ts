@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { adminProcedure, publicProcedure, router } from "./_core/trpc";
-import { getPortfolioContent, savePortfolioContent } from "./portfolioContent";
-import { portfolioContentSchemaWithPages as portfolioContentSchema } from "./portfolioSchema";
+import { adminProcedure, publicProcedure, router } from "./_core/trpc.js";
+import { getPortfolioContent, savePortfolioContent } from "./portfolioContent.js";
+import { portfolioContentSchemaWithPages as portfolioContentSchema } from "./portfolioSchema.js";
 
 function normalizeProjectImage(value?: string | null): string | undefined {
   const imageUrl = value?.trim();

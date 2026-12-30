@@ -3,10 +3,10 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import * as schema from "../../drizzle/schema";
-import { mysqlConnectionOptions } from "../db";
-import { ENV } from "./env";
-import { sendPasswordResetEmail } from "./mailer";
+import * as schema from "../../drizzle/schema.js";
+import { mysqlConnectionOptions } from "../db.js";
+import { ENV } from "./env.js";
+import { sendPasswordResetEmail } from "./mailer.js";
 
 // Dedicated pool for Better Auth (the app pool in server/db.ts is lazy and
 // shared with content reads; auth needs an instance at startup).

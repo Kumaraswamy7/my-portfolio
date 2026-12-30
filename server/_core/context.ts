@@ -1,7 +1,7 @@
 import type { CreateExpressContextOptions } from "@trpc/server/adapters/express";
 import { fromNodeHeaders } from "better-auth/node";
 import type { IncomingMessage } from "node:http";
-import { auth } from "./auth";
+import { auth } from "./auth.js";
 
 export type AuthenticatedUser = {
   id: string;

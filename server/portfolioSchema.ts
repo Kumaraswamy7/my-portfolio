@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ARTWORK_KEYS } from "../shared/portfolio";
+import { ARTWORK_KEYS } from "../shared/portfolio.js";
 
 const optionalUrl = z
   .string()

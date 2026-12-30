@@ -1,9 +1,9 @@
 import { eq } from "drizzle-orm";
-import { portfolioContent } from "../drizzle/schema";
-import type { PortfolioContent } from "../shared/portfolio";
-import { getDb } from "./db";
-import { defaultPortfolioContent } from "./portfolioDefaults";
-import { mergePageDefaults } from "../shared/defaultPages";
+import { portfolioContent } from "../drizzle/schema.js";
+import type { PortfolioContent } from "../shared/portfolio.js";
+import { getDb } from "./db.js";
+import { defaultPortfolioContent } from "./portfolioDefaults.js";
+import { mergePageDefaults } from "../shared/defaultPages.js";
 
 const DOC_KEY = "main";
 

@@ -1,9 +1,9 @@
 import express, { type Request } from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./_core/auth";
-import { createContext } from "./_core/context";
-import { appRouter } from "./routers";
+import { auth } from "./_core/auth.js";
+import { createContext } from "./_core/context.js";
+import { appRouter } from "./routers.js";
 
 /** Shared API app for the local Node server and the Vercel function. */
 export function createApiApp() {

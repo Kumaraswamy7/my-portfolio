@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { ENV } from "./env";
+import { ENV } from "./env.js";
 
 /**
  * Password-reset mail via the owner's Gmail (SMTP app password).
